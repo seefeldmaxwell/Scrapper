@@ -1,0 +1,67 @@
+{
+  "google_maps": {
+    "enabled": false,
+    "search_queries": [
+      "restaurants in Miami, FL",
+      "dentists in Orlando, FL",
+      "lawyers in Tampa, FL"
+    ],
+    "max_results": 20
+  },
+  "white_pages": {
+    "enabled": false,
+    "search_queries": [
+      {
+        "name": "",
+        "city": "Miami",
+        "state": "FL"
+      },
+      {
+        "name": "Pizza",
+        "city": "Orlando",
+        "state": "FL"
+      }
+    ],
+    "max_results": 20
+  },
+  "yellow_pages": {
+    "enabled": false,
+    "search_queries": [
+      {
+        "what": "restaurants",
+        "where": "Miami, FL"
+      },
+      {
+        "what": "plumbers",
+        "where": "Fort Lauderdale, FL"
+      }
+    ],
+    "max_results": 20
+  },
+  "sunbiz": {
+    "enabled": false,
+    "search_queries": [
+      {
+        "name": "Tech Solutions",
+        "officer": "",
+        "entity_number": ""
+      },
+      {
+        "name": "",
+        "officer": "John Smith",
+        "entity_number": ""
+      }
+    ],
+    "max_results": 20
+  },
+  "output": {
+    "format": "csv",
+    "directory": "output"
+  },
+  "scraping": {
+    "delay_between_requests": 2,
+    "timeout": 30,
+    "headless": true,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  }
+}
