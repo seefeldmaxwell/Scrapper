@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  scraper:
+    build: .
+    container_name: business-scraper
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./output:/app/output
+      - ./config.json:/app/config.json
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - scraper-network
+
+networks:
+  scraper-network:
+    driver: bridge

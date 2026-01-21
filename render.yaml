@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: business-scraper
+    env: python
+    region: oregon
+    plan: starter
+    buildCommand: "pip install -r requirements.txt && playwright install chromium"
+    startCommand: "python app_production.py"
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: PYTHONUNBUFFERED
+        value: 1
+    disk:
+      name: scraper-output
+      mountPath: /app/output
+      sizeGB: 1

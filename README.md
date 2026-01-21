@@ -6,6 +6,14 @@ A comprehensive Python-based web scraper for collecting business data from multi
 - **Yellow Pages** - Find businesses by category and location
 - **SunBiz** - Florida business entities and corporation data
 
+## Quick Links
+
+- [Installation & Setup](#installation)
+- [Usage Guide](#usage)
+- [Deployment Guide](DEPLOYMENT.md)
+- [Configuration](#configuration)
+- [API Documentation](#output)
+
 ## Features
 
 - **Web Interface** - Modern, user-friendly web application
@@ -239,6 +247,37 @@ Increase delay between requests:
   "delay_between_requests": 5
 }
 ```
+
+## Deployment
+
+Ready to deploy to production? See the comprehensive [DEPLOYMENT.md](DEPLOYMENT.md) guide for:
+
+### Quick Deployment Options
+
+**Docker (Easiest):**
+```bash
+docker-compose up -d
+```
+
+**VPS/Server:**
+```bash
+sudo bash deployment/deploy_vps.sh
+```
+
+**Cloud Platforms:**
+- DigitalOcean: One-click deployment
+- Railway: `railway up`
+- Render: Connect GitHub repo
+- Heroku: `git push heroku main`
+- AWS: `eb create`
+
+**Production Costs:**
+- VPS (DigitalOcean/Vultr): $5-6/month
+- Railway: $5/month
+- Render: Free tier available
+- Docker on any server: Variable
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed instructions, cloud platform guides, SSL setup, monitoring, and production best practices.
 
 ## Legal Considerations
 

@@ -35,6 +35,8 @@ output/
 *.csv
 *.json
 !config.example.json
+!railway.json
+!vercel.json
 *.xlsx
 
 # Environment variables

@@ -1,0 +1,24 @@
+[Unit]
+Description=Business Data Scraper Web Application
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/scraper
+Environment="PATH=/var/www/scraper/venv/bin"
+ExecStart=/var/www/scraper/venv/bin/python app_production.py
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=append:/var/log/scraper/access.log
+StandardError=append:/var/log/scraper/error.log
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
