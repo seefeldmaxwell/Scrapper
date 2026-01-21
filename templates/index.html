@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Data Scraper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-database"></i> Business Data Scraper</h1>
+                <p class="subtitle">Extract business data from multiple sources</p>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" data-tab="scraper">
+                <i class="fas fa-play-circle"></i> Scraper
+            </button>
+            <button class="tab-button" data-tab="config">
+                <i class="fas fa-cog"></i> Configuration
+            </button>
+            <button class="tab-button" data-tab="results">
+                <i class="fas fa-table"></i> Results
+            </button>
+        </div>
+
+        <!-- Scraper Tab -->
+        <div id="scraper-tab" class="tab-content active">
+            <div class="card">
+                <h2><i class="fas fa-rocket"></i> Start Scraping</h2>
+                <p>Select a source and click start to begin scraping business data.</p>
+
+                <div class="scraper-controls">
+                    <div class="form-group">
+                        <label for="scraper-type">
+                            <i class="fas fa-list"></i> Select Source
+                        </label>
+                        <select id="scraper-type" class="form-control">
+                            <option value="all">All Sources</option>
+                            <option value="google_maps">Google Maps</option>
+                            <option value="white_pages">White Pages</option>
+                            <option value="yellow_pages">Yellow Pages</option>
+                            <option value="sunbiz">SunBiz (Florida)</option>
+                        </select>
+                    </div>
+
+                    <button id="start-btn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Start Scraping
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="card">
+                <h3><i class="fas fa-chart-line"></i> Progress</h3>
+                <div id="progress-container">
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span class="progress-label">Google Maps</span>
+                            <span class="progress-status" id="status-google_maps">Idle</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-google_maps" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-info" id="info-google_maps">Ready to start</div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span class="progress-label">White Pages</span>
+                            <span class="progress-status" id="status-white_pages">Idle</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-white_pages" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-info" id="info-white_pages">Ready to start</div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span class="progress-label">Yellow Pages</span>
+                            <span class="progress-status" id="status-yellow_pages">Idle</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-yellow_pages" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-info" id="info-yellow_pages">Ready to start</div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span class="progress-label">SunBiz</span>
+                            <span class="progress-status" id="status-sunbiz">Idle</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-sunbiz" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-info" id="info-sunbiz">Ready to start</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logs Section -->
+            <div class="card">
+                <h3><i class="fas fa-terminal"></i> Logs</h3>
+                <div id="log-container" class="log-container">
+                    <div class="log-entry log-info">
+                        <span class="log-time">[--:--:--]</span>
+                        <span class="log-message">Waiting to start...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Configuration Tab -->
+        <div id="config-tab" class="tab-content">
+            <div class="card">
+                <h2><i class="fas fa-cog"></i> Configuration</h2>
+                <p>Configure scraping settings and search queries.</p>
+
+                <div class="config-editor">
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-file-code"></i> Configuration JSON
+                        </label>
+                        <textarea id="config-editor" class="config-textarea" rows="20"></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="save-config-btn" class="btn btn-success">
+                            <i class="fas fa-save"></i> Save Configuration
+                        </button>
+                        <button id="reset-config-btn" class="btn btn-secondary">
+                            <i class="fas fa-undo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configuration Help -->
+            <div class="card">
+                <h3><i class="fas fa-question-circle"></i> Configuration Help</h3>
+                <div class="config-help">
+                    <h4>Google Maps</h4>
+                    <pre><code>"search_queries": ["restaurants in Miami, FL"]</code></pre>
+
+                    <h4>White Pages</h4>
+                    <pre><code>"search_queries": [{"name": "", "city": "Miami", "state": "FL"}]</code></pre>
+
+                    <h4>Yellow Pages</h4>
+                    <pre><code>"search_queries": [{"what": "restaurants", "where": "Miami, FL"}]</code></pre>
+
+                    <h4>SunBiz</h4>
+                    <pre><code>"search_queries": [{"name": "Company", "officer": "", "entity_number": ""}]</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Tab -->
+        <div id="results-tab" class="tab-content">
+            <div class="card">
+                <h2><i class="fas fa-table"></i> Results</h2>
+                <p>View and download scraped data files.</p>
+
+                <button id="refresh-results-btn" class="btn btn-secondary">
+                    <i class="fas fa-sync"></i> Refresh
+                </button>
+
+                <div id="results-list" class="results-list">
+                    <p class="text-muted">Loading results...</p>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div id="preview-section" class="card" style="display: none;">
+                <h3><i class="fas fa-eye"></i> Preview</h3>
+                <div id="preview-container" class="preview-container">
+                    <!-- Preview content will be injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Socket.IO -->
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <!-- Main JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

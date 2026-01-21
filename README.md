@@ -8,13 +8,15 @@ A comprehensive Python-based web scraper for collecting business data from multi
 
 ## Features
 
-- Multi-source scraping capability
-- Configurable search parameters
-- CSV and JSON export formats
-- Headless browser automation with Playwright
-- Rate limiting and anti-detection measures
-- Parallel scraping support
-- Detailed logging and error handling
+- **Web Interface** - Modern, user-friendly web application
+- **Real-time Progress** - Live updates via WebSocket
+- **Multi-source scraping** - Support for 4 major data sources
+- **Configurable search** - Easy-to-use configuration editor
+- **Results viewer** - Preview and download scraped data
+- **CSV and JSON export** - Multiple output formats
+- **Headless browser automation** - Powered by Playwright
+- **Rate limiting** - Anti-detection measures built-in
+- **CLI support** - Command-line interface also available
 
 ## Installation
 
@@ -47,9 +49,61 @@ pip install -r requirements.txt
 playwright install chromium
 ```
 
+## Usage
+
+### Web Application (Recommended)
+
+The easiest way to use the scraper is through the web interface:
+
+1. Start the web application:
+```bash
+python app.py
+```
+
+2. Open your browser to:
+```
+http://localhost:5000
+```
+
+3. Use the web interface to:
+   - Configure search queries in the **Configuration** tab
+   - Start scraping from the **Scraper** tab
+   - View real-time progress and logs
+   - Download results from the **Results** tab
+
+#### Web Interface Features
+
+- **Dashboard**: Real-time progress tracking for all scrapers
+- **Configuration Editor**: Edit settings with JSON validation
+- **Results Viewer**: Preview and download CSV/JSON files
+- **Live Logs**: Monitor scraping activity in real-time
+- **WebSocket Updates**: Instant status updates
+
+### Command Line Interface
+
+You can also use the CLI for automated workflows:
+
+#### Run All Scrapers
+```bash
+python main.py --source all
+```
+
+#### Run Specific Scraper
+```bash
+python main.py --source google_maps
+python main.py --source white_pages
+python main.py --source yellow_pages
+python main.py --source sunbiz
+```
+
+#### Use Custom Configuration
+```bash
+python main.py --config my_config.json --source all
+```
+
 ## Configuration
 
-Edit `config.json` to customize your scraping settings:
+You can configure the scraper via the web interface or by editing `config.json`:
 
 ### Google Maps Configuration
 ```json
@@ -131,40 +185,6 @@ Edit `config.json` to customize your scraping settings:
 }
 ```
 
-## Usage
-
-### Run All Scrapers
-```bash
-python main.py --source all
-```
-
-### Run Specific Scraper
-
-**Google Maps:**
-```bash
-python main.py --source google_maps
-```
-
-**White Pages:**
-```bash
-python main.py --source white_pages
-```
-
-**Yellow Pages:**
-```bash
-python main.py --source yellow_pages
-```
-
-**SunBiz:**
-```bash
-python main.py --source sunbiz
-```
-
-### Use Custom Configuration File
-```bash
-python main.py --config my_config.json --source all
-```
-
 ## Output
 
 Results are saved in the `output/` directory:
@@ -232,18 +252,29 @@ Increase delay between requests:
 
 ```
 Scrapper/
-├── main.py                 # Main entry point
-├── config.json             # Configuration file
-├── requirements.txt        # Python dependencies
-├── README.md              # Documentation
-├── scrapers/              # Scraper modules
+├── app.py                     # Flask web application
+├── main.py                    # CLI entry point
+├── config.json                # Configuration file
+├── config.example.json        # Example configuration
+├── requirements.txt           # Python dependencies
+├── setup.sh                   # Setup script
+├── scrape.sh                  # Quick run script
+├── README.md                  # Documentation
+├── scrapers/                  # Scraper modules
 │   ├── __init__.py
-│   ├── base_scraper.py    # Base scraper class
+│   ├── base_scraper.py        # Base scraper class
 │   ├── google_maps_scraper.py
 │   ├── white_pages_scraper.py
 │   ├── yellow_pages_scraper.py
 │   └── sunbiz_scraper.py
-└── output/                # Output directory
+├── templates/                 # HTML templates
+│   └── index.html
+├── static/                    # Static assets
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── app.js
+└── output/                    # Output directory
 ```
 
 ## Contributing
